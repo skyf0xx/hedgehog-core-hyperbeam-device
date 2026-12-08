@@ -3,6 +3,10 @@
 # Silicon) the kernel's Makefiles hard-code x86 flags, so a project that
 # depends on HyperBEAM gets its dependency fetched and patched before the
 # command runs. On amd64 this does nothing.
+#
+# The container runs as root. On a Linux host, files it writes to the
+# bind-mounted workspace would stay root-owned, so the working directory is
+# handed back to the calling user (HBX_UID/HBX_GID) when the command ends.
 set -e
 if [ "$(uname -m)" = "aarch64" ]; then
   export MAKEFLAGS="WAMR_BUILD_TARGET=AARCH64 ${MAKEFLAGS:-}"
@@ -11,5 +15,11 @@ if [ "$(uname -m)" = "aarch64" ]; then
     M=_build/default/lib/hb/native/secp256k1/Makefile
     [ ! -f "$M" ] || sed -i 's/-msse4.2//' "$M"
   fi
+fi
+if [ -n "${HBX_UID:-}" ] && [ "$HBX_UID" != 0 ]; then
+  status=0
+  "$@" || status=$?
+  chown -R "$HBX_UID:${HBX_GID:-$HBX_UID}" . 2>/dev/null || true
+  exit "$status"
 fi
 exec "$@"

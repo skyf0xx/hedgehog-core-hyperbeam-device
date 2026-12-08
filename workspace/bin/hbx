@@ -56,6 +56,7 @@ if [ "$detach" = 1 ]; then run+=(-d); else run+=(--rm); fi
 [ -z "$name" ] || run+=(--name "$name")
 [ -z "$net" ] || run+=(--network "$net")
 exec "${run[@]}" "${opts[@]+"${opts[@]}"}" \
+  -e "HBX_UID=$(id -u)" -e "HBX_GID=$(id -g)" \
   -v "$WS":/work -w "/work/$dir" \
   -v hbx-rebar3-cache:/root/.cache/rebar3 \
   -v hbx-cargo-registry:/root/.cargo/registry \
