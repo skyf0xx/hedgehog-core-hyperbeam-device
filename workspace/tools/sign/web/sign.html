@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign HyperBEAM device release</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; }
+  h1 { font-size: 1.3rem; }
+  .banner { padding: .6rem .8rem; border-radius: .4rem; margin: 1rem 0; }
+  .test { background: #fff3cd; color: #5c4400; border: 1px solid #e0c36a; }
+  .ok { background: #d9f2e0; color: #0b4a1f; border: 1px solid #8ccf9f; }
+  .bad { background: #fde0e0; color: #6b0b0b; border: 1px solid #e29a9a; }
+  .info { background: #e6eefc; color: #12315e; border: 1px solid #9fb8e6; }
+  button { font: inherit; padding: .5rem 1rem; margin: .2rem .4rem .2rem 0; cursor: pointer; }
+  button[disabled] { cursor: default; opacity: .5; }
+  pre { background: #0001; padding: .6rem; overflow: auto; font-size: .82rem; white-space: pre-wrap; word-break: break-all; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  td, th { border-bottom: 1px solid #8884; padding: .25rem .4rem; text-align: left; vertical-align: top; word-break: break-all; }
+  #log div { font-family: ui-monospace, monospace; font-size: .8rem; }
+  #log .err { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>Sign a HyperBEAM device release</h1>
+<div id="testBanner" class="banner test" hidden>
+  TEST SIGNER. A throwaway key made in this page signs everything. The Gleam wallet is not used.
+</div>
+<div id="walletStatus" class="banner info">Looking for the Gleam wallet...</div>
+
+<p>This page asks your wallet to sign the items of one release. Nothing is sent
+anywhere until the server has checked each signed item. The bundler is
+<code id="bundler">...</code>.</p>
+
+<div>
+  <button id="go" disabled>Connect wallet and sign release</button>
+  <button id="copyDiag">Copy diagnostics</button>
+</div>
+
+<div id="plan"></div>
+<div id="result"></div>
+<h2>Log</h2>
+<div id="log"></div>
+<script src="/sign.js"></script>
+</body>
+</html>

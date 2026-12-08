@@ -1,0 +1,15 @@
+#!/bin/sh
+# Entry point of the dev container. On linux/aarch64 (Docker on Apple
+# Silicon) the kernel's Makefiles hard-code x86 flags, so a project that
+# depends on HyperBEAM gets its dependency fetched and patched before the
+# command runs. On amd64 this does nothing.
+set -e
+if [ "$(uname -m)" = "aarch64" ]; then
+  export MAKEFLAGS="WAMR_BUILD_TARGET=AARCH64 ${MAKEFLAGS:-}"
+  if [ -f rebar.config ] && grep -q 'permaweb/hyperbeam' rebar.config; then
+    [ -d _build/default/lib/hb ] || rebar3 get-deps >/dev/null
+    M=_build/default/lib/hb/native/secp256k1/Makefile
+    [ ! -f "$M" ] || sed -i 's/-msse4.2//' "$M"
+  fi
+fi
+exec "$@"

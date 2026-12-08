@@ -1,0 +1,30 @@
+{
+  "name": "@skyf0xx/hedgehog-core-hyperbeam-device",
+  "version": "0.1.0",
+  "description": "Hedgehog's hyperbeam-device core: a Docker-only HyperBEAM device workspace with generators, self-documenting devices, pin-load rehearsal, Gleam-wallet signing, and the skills that drive building HyperBEAM devices with Hedgehog's build discipline.",
+  "type": "module",
+  "scripts": {
+    "release": "npm version patch -m \"chore: bump version to %s\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skyf0xx/hedgehog-core-hyperbeam-device.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "workspace",
+    "agents",
+    "skills",
+    "CLAUDE.core.md",
+    "hedgehog-core.yaml",
+    "!workspace/devices/*/_build/**",
+    "!workspace/**/out/**"
+  ],
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "keywords": ["hedgehog-core", "hedgehog", "claude-code", "hyperbeam", "ao", "arweave", "erlang"],
+  "license": "MIT"
+}

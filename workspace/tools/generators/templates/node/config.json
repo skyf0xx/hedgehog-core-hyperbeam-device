@@ -1,0 +1,5 @@
+{
+  "on": {
+    "request": [{ "device": "rate-limit@1.0" }]
+  }
+}

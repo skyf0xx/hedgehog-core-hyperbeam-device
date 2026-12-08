@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Run a command in the dev container. Docker is the only host requirement.
+#
+#   bin/hbx [options] <command> [args...]
+#
+#   -C <dir>      working directory, relative to the workspace root
+#   -p <port>     publish container port <port> on 127.0.0.1:<port>
+#   -d            run detached (give it --name); stop with `docker rm -f <name>`
+#   --name <n>    container name
+#   --net <net>   attach to a docker network
+#   -e K=V        pass an environment variable (repeatable)
+#
+# The image is built on first use and tagged by a hash of hb.pins and docker/.
+# The rebar3 and cargo caches live in named volumes; the workspace is mounted
+# at /work.
+set -euo pipefail
+WS=$(cd "$(dirname "$0")/.." && pwd)
+
+dir=.; detach=0; name=; net=
+opts=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -C) dir=$2; shift 2 ;;
+    -p) opts+=(-p "127.0.0.1:$2:$2"); shift 2 ;;
+    -d) detach=1; shift ;;
+    --name) name=$2; shift 2 ;;
+    --net) net=$2; shift 2 ;;
+    -e) opts+=(-e "$2"); shift 2 ;;
+    --) shift; break ;;
+    *) break ;;
+  esac
+done
+[ $# -gt 0 ] || { sed -n 2,15p "$0" >&2; exit 2; }
+
+command -v docker >/dev/null 2>&1 || { echo "hbx: Docker is required" >&2; exit 1; }
+
+# shellcheck disable=SC1091
+. "$WS/hb.pins"
+HASH=$(cat "$WS/hb.pins" "$WS/docker/dev.Dockerfile" "$WS/docker/hbx-entry" | { shasum -a 256 2>/dev/null || sha256sum; } | cut -c1-12)
+IMG="hbx-dev:$HASH"
+
+if ! docker image inspect "$IMG" >/dev/null 2>&1; then
+  LOCK="${TMPDIR:-/tmp}/hbx-build-$HASH.lock"
+  while ! mkdir "$LOCK" 2>/dev/null; do sleep 2; done
+  trap 'rmdir "$LOCK" 2>/dev/null || true' EXIT
+  if ! docker image inspect "$IMG" >/dev/null 2>&1; then
+    echo "hbx: building $IMG (first use, a few minutes)" >&2
+    docker build -q -f "$WS/docker/dev.Dockerfile" --build-arg "HB_REF=$HB_REF" -t "$IMG" "$WS/docker" >/dev/null
+  fi
+  rmdir "$LOCK" 2>/dev/null || true
+  trap - EXIT
+fi
+
+run=(docker run)
+if [ "$detach" = 1 ]; then run+=(-d); else run+=(--rm); fi
+[ -z "$name" ] || run+=(--name "$name")
+[ -z "$net" ] || run+=(--network "$net")
+exec "${run[@]}" "${opts[@]+"${opts[@]}"}" \
+  -v "$WS":/work -w "/work/$dir" \
+  -v hbx-rebar3-cache:/root/.cache/rebar3 \
+  -v hbx-cargo-registry:/root/.cargo/registry \
+  "$IMG" "$@"

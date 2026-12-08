@@ -1,0 +1,10 @@
+# Pins every build in this workspace reads. The hyperbeam-update skill moves
+# them and reruns every layer's verify command.
+#
+# HB_REF       HyperBEAM commit that devices build against, and that the node
+#              image's kernel is built from.
+# HB_IMAGE_REF HyperBEAM commit the PermawebOS images (LapEE, AndEE, SNP) pin
+#              (permaweb/os HYPERBEAM_VERSION). The rehearsal runs a stock
+#              kernel at this commit.
+HB_REF=acb90b1419a427543cd46a1f4c05dd45a20b6801
+HB_IMAGE_REF=dec8f6a69ced588081e04975b043492bee3f09a7

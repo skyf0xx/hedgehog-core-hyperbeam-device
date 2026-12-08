@@ -1,0 +1,30 @@
+# Build output and caches
+_build/
+_checkouts/
+cache-*/
+ebin/
+.eunit/
+logs/
+*.beam
+*.crashdump
+erl_crash.dump
+rebar.lock
+
+# Keys never enter the repo: a release is signed with a wallet, and rehearsal
+# keys are throwaway.
+hyperbeam-key.json
+wallet.json
+key.json
+*.key.json
+.env
+
+# Rehearsal, node-check and signing sessions
+out/
+
+# Hedgehog
+.hedgehog/hedgehog.db
+.hedgehog/hedgehog.db-*
+.hedgehog/graph-server.json
+.hedgehog/commit.lock
+.DS_Store
+*.log

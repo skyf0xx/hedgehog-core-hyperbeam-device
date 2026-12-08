@@ -1,0 +1,40 @@
+name: Upstream pins
+
+# Weekly: compares workspace/hb.pins with upstream HyperBEAM edge and the
+# HyperBEAM commit permaweb/os pins for its images, and fails when either
+# moved, so the failure notifies maintainers. Moving a pin needs every layer
+# re-verified, so it is a reviewed change (the hyperbeam-update skill), never
+# an automatic bump.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    if: github.repository == 'skyf0xx/hedgehog-core-hyperbeam-device'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: |
+          . workspace/hb.pins
+          edge=$(git ls-remote https://github.com/permaweb/HyperBEAM.git refs/heads/edge | cut -f1)
+          image=$(curl -fsSL https://raw.githubusercontent.com/permaweb/os/main/arch/common/linux/buildroot-external/package/hyperbeam/hyperbeam.mk \
+            | awk -F'\\?= ' '/^HYPERBEAM_VERSION/ {print $2; exit}')
+          moved=0
+          if [ "$edge" != "$HB_REF" ]; then
+            echo "::warning::HB_REF $HB_REF -> edge $edge"; moved=1
+          fi
+          if [ -n "$image" ] && [ "$image" != "$HB_IMAGE_REF" ]; then
+            echo "::warning::HB_IMAGE_REF $HB_IMAGE_REF -> permaweb/os $image"; moved=1
+          fi
+          if [ "$moved" = 1 ]; then
+            echo "Upstream moved: run the hyperbeam-update skill." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "pins current"

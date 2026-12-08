@@ -1,0 +1,9 @@
+**/_build
+**/_checkouts
+**/cache-*
+**/hyperbeam-key.json
+**/wallet.json
+**/*.key.json
+out
+.git
+.hedgehog

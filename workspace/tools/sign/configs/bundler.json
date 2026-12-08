@@ -1,0 +1,6 @@
+{
+  "store": [
+    { "store-module": "hb_store_lmdb", "name": "cache-mainnet/lmdb", "ao-types": "atom=(\"store-module\")" },
+    { "store-module": "hb_store_fs", "name": "cache-mainnet/fs", "ao-types": "atom=(\"store-module\")" }
+  ]
+}
