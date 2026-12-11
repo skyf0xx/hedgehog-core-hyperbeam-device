@@ -44,6 +44,8 @@ remotely. Docker is the only host requirement beyond Node.
   signs a release, and no key, wallet or secret is ever committed or put
   in a `config.json`.
 - **Pin by implementation ID.** Signer-only trust is not used.
+- **Gaps in this core become Hedgehog issues during the build.** See
+  `hedgehog-hyperbeam-loop`, "Filing issues as you build".
 
 ### v0.1 limit
 

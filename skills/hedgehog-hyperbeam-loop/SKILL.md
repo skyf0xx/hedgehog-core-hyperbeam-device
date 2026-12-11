@@ -1,6 +1,6 @@
 ---
 name: hedgehog-hyperbeam-loop
-description: Use for every unit of work on the hyperbeam-device core, from planning intake (deciding the devices) through each device's scaffold → logic → recipes → rehearse layers and the once-per-project node and targets layers, gated by `hedgehog verify` and committed one layer at a time. Triggers on "next step", "what's next", or the start of any work session on a bootstrapped hyperbeam-device project. Also covers this core's Correction Protocol and Stop Condition.
+description: Use for every unit of work on the hyperbeam-device core, from planning intake (deciding the devices) through each device's scaffold → logic → recipes → rehearse layers and the once-per-project node and targets layers, gated by `hedgehog verify` and committed one layer at a time. Triggers on "next step", "what's next", or the start of any work session on a bootstrapped hyperbeam-device project. Also covers raising this core's gaps as Hedgehog issues during the build, the Correction Protocol, and the Stop Condition.
 ---
 
 # Hedgehog HyperBEAM loop
@@ -71,7 +71,44 @@ The cycle is `hedgehog-orchestrating`'s. For this core:
   recipes. Advisory; it never blocks a layer.
 - **Friction:** log any HyperBEAM behavior that contradicts this core's
   skills the moment it is hit (`hedgehog-orchestrating`'s "Friction
-  log").
+  log"), then raise it as an issue under "Filing issues as you build".
+
+## Filing issues as you build
+
+This core is experimental, so its gaps are raised as Hedgehog issues
+while the build runs, not batched for `tweaker`. A candidate is any of:
+
+- a friction row: HyperBEAM behavior that contradicts this core's
+  skills, an unclear instruction, or a verify that passed on broken work
+  or failed on correct work;
+- an improvement you can see that would make the next build faster or
+  safer: a generator that would replace hand-written code, a missing
+  recipe or verify check, a skill step that should be its own command.
+
+`device-eng` reports candidates under an `ISSUES:` line in its report;
+the orchestrating session drafts them. Product bugs in the user's own
+devices are not candidates.
+
+1. **Draft at once**, when the candidate appears. `filing-issues` owns
+   the mechanics and `pr-writing` the wording. Open the body with a line
+   naming `skyf0xx/hedgehog-core-hyperbeam-device` as the repo the fix
+   lands in, then the file it targets, the defect or gap, a proposed fix,
+   and acceptance criteria. Labels: `bug` and `help wanted` for a defect,
+   `suggestion` for an improvement.
+2. **Check for a duplicate**: `gh issue list --repo skyf0xx/hedgehog
+   --state all --search "<key terms>"`. On a match, offer a comment on
+   that issue in place of a new one.
+3. **Raise it at the next report to the user**, after the current layer's
+   verify, never mid-dispatch. Show the repo, labels, title and body
+   verbatim, and create it on an explicit go-ahead on that exact content
+   with `gh issue create --repo skyf0xx/hedgehog`. Report the URL. A
+   decline drops that draft; the build never waits on an answer.
+4. **Close the row.** For a draft that came from a friction row: `hedgehog
+   friction resolve <id> --reason "filed <url>"`, or `--reason
+   "declined"`. `tweaker` then has nothing left to re-file.
+
+`tweaker`'s rules for issue creation still apply: never on the project's
+own repo, and approval of one issue is never approval of another.
 
 ## Review checklist (the `node` layer's `reviewer` pass)
 

@@ -65,6 +65,12 @@ rebar3 or Rust on the host.
   <task-id> "<note>"` when the next layer must compensate for something.
 - Log any HyperBEAM behavior that contradicts this core's skills with
   `hedgehog friction add "<note>" --task <task-id>` the moment you hit it.
+- End your report with an `ISSUES:` line: each friction row you logged
+  (by id) and each improvement to this core you can see (a missing
+  generator, recipe or verify check, an unclear skill step), one line
+  each, or `none`. Never file them yourself; the orchestrating session
+  drafts and raises them (`hedgehog-hyperbeam-loop`, "Filing issues as
+  you build").
 - Run the packet's VERIFICATION yourself before reporting, then report.
   Never commit: `hedgehog verify` commits on a pass.
 - Never weaken a verify: no deleted assertions, skipped tests, or
