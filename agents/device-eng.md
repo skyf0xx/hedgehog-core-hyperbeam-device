@@ -80,5 +80,6 @@ rebar3 or Rust on the host.
 - No keyfile, wallet JSON or secret in the repo or any `config.json`.
   Release signing is the user's, through Gleam (`tools/sign/`).
 - Comments follow `code-comment-discipline`.
+- Code structure follows the `code-structure-discipline` skill.
 - Another agent may hold a neighboring device's task. Never edit,
   revert or reformat outside your scope; report a conflict instead.
