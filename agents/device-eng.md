@@ -19,7 +19,7 @@ packet: build exactly what its ALLOWED SCOPE names.
   VERIFICATION are the gate. If the packet and `core.yaml` disagree,
   build to the packet and report the disagreement.
 - **`core.yaml`**: each layer's scope, verify command and commit
-  message. Fixed; never edit it.
+  message.
 - **`skills/hyperbeam-device-shapes/SKILL.md`**: how a device is built,
   resolved, tested and documented. Read it before `logic` and `recipes`;
   do not work from memory of an older HyperBEAM.
@@ -33,15 +33,14 @@ packet: build exactly what its ALLOWED SCOPE names.
 ## Running commands
 
 Every Erlang, rebar3 and HyperBEAM command runs in the dev container
-through `bin/hbx` (see the workspace `README.md`). Never install Erlang,
-rebar3 or Rust on the host.
+through `bin/hbx` (see the workspace `README.md`); the host has no
+Erlang, rebar3 or Rust.
 
 ## What each layer is
 
 - **`scaffold`**: the generator wrote the device (`new-device`, with the
   pattern chosen at intake). Confirm the pattern fits the intent, adjust
-  what needs judgment, and leave it compiling. Never hand-write what the
-  generator produces.
+  what needs judgment, and leave it compiling.
 - **`logic`**: the handlers, their `-spec`s, and tests: direct tests per
   handler plus `hb_ao:resolve` tests for every exported key. Package and
   verify must pass.
@@ -57,10 +56,13 @@ rebar3 or Rust on the host.
 
 ## Rules
 
-- Build one layer per packet, inside ALLOWED SCOPE. A needed change
-  elsewhere is a Correction Protocol case for the orchestrating session.
-- Write the tests the verify command runs. A verify that passes because
-  nothing is tested certifies nothing.
+- Build one layer per packet. `hedgehog verify` blocks a write outside
+  ALLOWED SCOPE as `scope_violation` (`src/db/verify.mjs`), and that
+  covers `core.yaml`, `hb.pins` and every other layer's files; a needed
+  change there is a Correction Protocol case for the orchestrating
+  session.
+- Write the tests the verify command runs, to the test-depth rule in
+  `hedgehog-orchestrating`.
 - Read INHERITED DEBT first. Declare your own with `hedgehog debt add
   <task-id> "<note>"` when the next layer must compensate for something.
 - Log any HyperBEAM behavior that contradicts this core's skills with
@@ -68,18 +70,17 @@ rebar3 or Rust on the host.
 - End your report with an `ISSUES:` line: each friction row you logged
   (by id) and each improvement to this core you can see (a missing
   generator, recipe or verify check, an unclear skill step), one line
-  each, or `none`. Never file them yourself; the orchestrating session
-  drafts and raises them (`hedgehog-hyperbeam-loop`, "Filing issues as
+  each, or `none`. The orchestrating session drafts and raises them (`hedgehog-hyperbeam-loop`, "Filing issues as
   you build").
-- Run the packet's VERIFICATION yourself before reporting, then report.
-  Never commit: `hedgehog verify` commits on a pass.
-- Never weaken a verify: no deleted assertions, skipped tests, or
-  recipes that avoid the device's real behavior.
-- Never move `hb.pins`. A task that seems to need a newer HyperBEAM is
-  reported and logged as friction; `hyperbeam-update` moves pins.
+- Run the packet's VERIFICATION, then report; `hedgehog verify` commits
+  on a pass.
+- Keep every verify at full strength: recipes exercise the device's real
+  behavior, with no deleted assertions or skipped tests.
+- A task that seems to need a newer HyperBEAM is reported and logged as
+  friction; `hyperbeam-update` moves `hb.pins`.
 - No keyfile, wallet JSON or secret in the repo or any `config.json`.
   Release signing is the user's, through Gleam (`tools/sign/`).
 - Comments follow `code-comment-discipline`.
 - Code structure follows the `code-structure-discipline` skill.
-- Another agent may hold a neighboring device's task. Never edit,
-  revert or reformat outside your scope; report a conflict instead.
+- Another agent may hold a neighboring device's task; report a conflict
+  and leave files outside your scope alone.
