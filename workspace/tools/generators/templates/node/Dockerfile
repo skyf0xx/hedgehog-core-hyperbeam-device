@@ -26,12 +26,7 @@ RUN find . -name 'dev_*.erl' | while read -r f; do \
       [ "$keep" = yes ] || rm "$f"; \
     done
 WORKDIR /hb
-# On linux/arm64 the kernel's Makefiles hard-code x86 flags; override them.
-RUN if [ "$(uname -m)" = "aarch64" ]; then \
-      sed -i 's/-msse4.2//' native/secp256k1/Makefile; \
-      export MAKEFLAGS="WAMR_BUILD_TARGET=AARCH64"; \
-    fi; \
-    rebar3 release
+RUN rebar3 release
 
 # Run: the release ships its own Erlang runtime.
 FROM debian:bookworm-slim
