@@ -1,6 +1,6 @@
 {
   "name": "@skyf0xx/hedgehog-core-hyperbeam-device",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Hedgehog's hyperbeam-device core: a Docker-only HyperBEAM device workspace with generators, self-documenting devices, pin-load rehearsal, Gleam-wallet signing, and the skills that drive building HyperBEAM devices with Hedgehog's build discipline.",
   "type": "module",
   "scripts": {
