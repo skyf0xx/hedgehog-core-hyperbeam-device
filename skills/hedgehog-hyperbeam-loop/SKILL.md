@@ -5,11 +5,8 @@ description: Use for every unit of work on the hyperbeam-device core, from plann
 
 # Hedgehog HyperBEAM loop
 
-The core-specific half of the build loop. The core-neutral half (claim →
-dispatch → verify, debt and decisions, the test-depth and review rule,
-the Friction log, the Correction Protocol, the Stop Condition) is
-`hedgehog-orchestrating`; this skill names those sections rather than
-restating them.
+The core-specific half of the build loop; the core-neutral half is
+`hedgehog-orchestrating`.
 
 `core.yaml` declares `pattern: vertical-slice`: `{module}` is a device
 name, and each device is one intent with its own layer chain. One
@@ -49,10 +46,7 @@ never hand-writes what the generator makes.
 
 The cycle is `hedgehog-orchestrating`'s. For this core:
 
-- **Dispatch every packet to `device-eng`.** If a dispatch by name
-  reports the agent as not found, as expected right after `init`/`update`
-  installed it this same session, see root CLAUDE.md's "Delegating on
-  this host" note rather than treating it as fatal.
+- **Dispatch every packet to `device-eng`.**
 - **Before `recipes`:** the module's `%%% @doc` and every `-spec` exist
   (`logic` wrote them); recipes describe the device as built.
 - **Before `rehearse`:** nothing to prepare. It signs with a throwaway
@@ -85,16 +79,15 @@ while the build runs, not batched for `tweaker`. A candidate is any of:
   safer: a generator that would replace hand-written code, a missing
   recipe or verify check, a skill step that should be its own command.
 
-`device-eng` reports candidates under an `ISSUES:` line in its report;
-the orchestrating session drafts them. Product bugs in the user's own
+`device-eng` reports candidates under an `ISSUES:` line; the
+orchestrating session drafts them. Product bugs in the user's own
 devices are not candidates.
 
-1. **Draft at once**, when the candidate appears. `filing-issues` owns
-   the mechanics and `pr-writing` the wording. Open the body with a line
-   naming `skyf0xx/hedgehog-core-hyperbeam-device` as the repo the fix
-   lands in, then the file it targets, the defect or gap, a proposed fix,
-   and acceptance criteria. Labels: `bug` and `help wanted` for a defect,
-   `suggestion` for an improvement.
+1. **Draft at once**, when the candidate appears, per `filing-issues` and
+   `pr-writing`. The body names `skyf0xx/hedgehog-core-hyperbeam-device`
+   as the repo the fix lands in, then the file it targets, the defect or
+   gap, a proposed fix, and acceptance criteria. Labels: `bug` and `help
+   wanted` for a defect, `suggestion` for an improvement.
 2. **Check for a duplicate**: `gh issue list --repo skyf0xx/hedgehog
    --state all --search "<key terms>"`. On a match, offer a comment on
    that issue in place of a new one.
@@ -107,8 +100,8 @@ devices are not candidates.
    friction resolve <id> --reason "filed <url>"`, or `--reason
    "declined"`. `tweaker` then has nothing left to re-file.
 
-`tweaker`'s rules for issue creation still apply: never on the project's
-own repo, and approval of one issue is never approval of another.
+`tweaker`'s rules for issue creation apply: approval of one issue is
+not approval of another.
 
 ## Review checklist (the `node` layer's `reviewer` pass)
 

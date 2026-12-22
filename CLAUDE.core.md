@@ -8,12 +8,11 @@ ships a minimal node release with every device built in, and pin configs
 that let PermawebOS images (LapEE, AndEE, SNP) load the devices
 remotely. Docker is the only host requirement beyond Node.
 
-### The skills: invoke these, don't improvise
+### The skills
 
 - **`hedgehog-hyperbeam-loop`**: every unit of work once bootstrapped,
-  including planning intake (which devices, which pattern), the
-  generator step, the review checklist, the Correction Protocol and the
-  Stop Condition.
+  from planning intake to the Stop Condition, plus the review checklist
+  and filing issues as you build.
 <!-- hedgehog:bootstrap-only start -->
 - **`hedgehog-bootstrap-hyperbeam-device-core`**: run **once**, at
   project start, to land the workspace and prove the toolchain. Skip if
@@ -34,7 +33,7 @@ remotely. Docker is the only host requirement beyond Node.
   once-per-project `node` and `targets` layers. See
   `hedgehog-hyperbeam-loop` for what each layer is.
 
-## The constants (do not deviate)
+## The constants
 
 - **Stack:** Erlang/OTP 27, rebar3 and the HyperBEAM Forge, all inside
   the dev container (`bin/hbx`). Two pinned HyperBEAM commits in
@@ -44,8 +43,8 @@ remotely. Docker is the only host requirement beyond Node.
   signs a release, and no key, wallet or secret is ever committed or put
   in a `config.json`.
 - **Pin by implementation ID.** Signer-only trust is not used.
-- **Gaps in this core become Hedgehog issues during the build.** See
-  `hedgehog-hyperbeam-loop`, "Filing issues as you build".
+- **Gaps in this core become Hedgehog issues during the build**
+  (`hedgehog-hyperbeam-loop`, "Filing issues as you build").
 
 ### v0.1 limit
 
@@ -53,5 +52,4 @@ This core goes as far as: building, testing and documenting devices;
 running them on a local and a minimal node; and proving a stock kernel at
 the PermawebOS HyperBEAM commit loads them by pin. Live loading on LapEE,
 AndEE and SNP images is unproven. Take those steps with your own
-judgment; `hyperbeam-update` re-checks them, and this note changes as
-new images are released.
+judgment; `hyperbeam-update` re-checks them.
